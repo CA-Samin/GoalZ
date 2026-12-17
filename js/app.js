@@ -767,6 +767,14 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("input", (e) => {
   const t = e.target;
+  if (t.dataset.c == "guiscale") {
+    PST.guiScale = +t.value;
+    savePST();
+    document.documentElement.style.zoom = +t.value / 100;
+    const l = document.getElementById("guiscale-lab");
+    if (l) l.textContent = t.value + "%";
+    return;
+  }
   if (t.id == "nbody" && cur()) {
     nbSave();
     return;
@@ -860,6 +868,8 @@ document.addEventListener("change", (e) => {
     render();
   } else if (c == "gfpr") {
     V.gf.pr = t.value;
+    render();
+  } else if (c == "emimode") {
     render();
   } else if (c == "sndvol") {
     PST.soundVol = +t.value;

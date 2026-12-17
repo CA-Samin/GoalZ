@@ -63,7 +63,7 @@ function settingsV() {
     )
     .join(
       "",
-    )}</div><div style="color:var(--mu);font-size:13px;margin-top:8px">Current theme: <b style="color:var(--tx)">${(THEMES[PST.theme] || THEMES.original).name}</b> · accent is built into each theme</div></div>
+    )}</div><div style="color:var(--mu);font-size:13px;margin-top:8px">Current theme: <b style="color:var(--tx)">${(THEMES[PST.theme] || THEMES.original).name}</b> · accent is built into each theme</div><label style="margin-top:12px">GUI scale <span id="guiscale-lab" style="color:var(--tx)">${PST.guiScale || 100}%</span><input type="range" min="60" max="140" step="5" value="${PST.guiScale || 100}" data-c="guiscale" style="width:100%;accent-color:var(--y)"></label><div style="color:var(--mu);font-size:12px;margin-top:4px">Makes the whole interface bigger or smaller. Applies instantly and stays after reload.</div></div>
 <div class="fact-panel"><b>🔊 Alarm sound</b><div style="color:var(--mu);font-size:13px;margin:6px 0 10px">Used by alarms and the focus-timer finish sound. Tap a sound to choose it and hear a preview.</div><div class="sndgrid">${Object.entries(
     ALARM_SOUNDS,
   )

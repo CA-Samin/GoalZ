@@ -323,6 +323,7 @@ let PST = {
   activeRoutine: "",
   sound: "digital",
   soundVol: 80,
+  guiScale: 100,
 };
 try {
   Object.assign(
@@ -334,6 +335,7 @@ if (!THEMES[PST.theme]) PST.theme = "original";
 if (!ALARM_SOUNDS[PST.sound]) PST.sound = "digital";
 PST.soundVol =
   PST.soundVol == null ? 80 : Math.min(100, Math.max(0, +PST.soundVol || 0));
+PST.guiScale = Math.min(140, Math.max(60, parseInt(PST.guiScale) || 100));
 delete PST.accent;
 if (!Array.isArray(PST.routines)) PST.routines = [];
 if (!PST.routines.some((r) => r.id == PST.activeRoutine))
@@ -349,4 +351,5 @@ function applyTheme() {
   r.dataset.theme = PST.theme;
   Object.entries(th.vars).forEach(([k, v]) => r.style.setProperty(k, v));
   r.style.colorScheme = th.scheme;
+  r.style.zoom = (PST.guiScale || 100) / 100;
 }
