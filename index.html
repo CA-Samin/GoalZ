@@ -451,4 +451,4 @@ $('#mn').innerHTML='<div class="empty"><p>Loading your lab…</p></div>';initSto
 function makeStk(){const th=THEMES[PST.theme]||THEMES.original,e=th.stk||['🎯','📚','💪','🏆','✏️','⭐','🔥','💡','📅','🍎','🏃','🎧','🧠','✅','📝','🚀'];let h='';for(let k=0;k<72;k++){const r=Math.floor(k/8),c=k%8;h+=`<span style="left:${c*12.5+(r%2?6:0)+(k*7%5)}%;top:${r*11+(k*3%6)}%;transform:rotate(${(k*47%60)-30}deg);font-size:${22+k*5%16}px">${e[k*5%e.length]}</span>`}const se=document.getElementById('stk');if(se)se.innerHTML=h}
 makeStk();
 setInterval(tickClock,200);document.addEventListener('selectionchange',()=>{try{const ed=document.getElementById('nbody'),s=getSelection();if(ed&&s.rangeCount&&s.anchorNode&&ed.contains(s.anchorNode))window.__nSel=s.getRangeAt(0).cloneRange()}catch(e){}});if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
-</script></body></html>
+</script><script src="clock-study.js"></script></body></html>
