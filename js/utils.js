@@ -49,6 +49,16 @@ function fmtDur(ms) {
     m = Math.floor(s / 60);
   return p2(m) + ":" + p2(s % 60);
 }
+// Alarm sounds (Mixkit free sound effects, hosted in assets/sounds/ so they work offline).
+const ALARM_SOUNDS = {
+  digital: { name: "Digital beep", file: "assets/sounds/digital.mp3" },
+  classic: { name: "Classic alarm", file: "assets/sounds/classic.mp3" },
+  morning: { name: "Morning clock", file: "assets/sounds/morning.mp3" },
+  tone: { name: "Alarm tone", file: "assets/sounds/tone.mp3" },
+  buzzer: { name: "Buzzer", file: "assets/sounds/buzzer.mp3" },
+  beep: { name: "Beep", file: "assets/sounds/beep.mp3" },
+  rooster: { name: "Rooster", file: "assets/sounds/rooster.mp3" },
+};
 function wz(z) {
   return new Date().toLocaleTimeString("en", {
     timeZone: z,

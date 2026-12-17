@@ -28,6 +28,13 @@ const C = "goalz-v2",
     "manifest.webmanifest",
     "icon-192.png",
     "icon-512.png",
+    "assets/sounds/digital.mp3",
+    "assets/sounds/classic.mp3",
+    "assets/sounds/morning.mp3",
+    "assets/sounds/tone.mp3",
+    "assets/sounds/buzzer.mp3",
+    "assets/sounds/beep.mp3",
+    "assets/sounds/rooster.mp3",
   ];
 self.addEventListener("install", (e) =>
   e.waitUntil(

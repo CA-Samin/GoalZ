@@ -222,6 +222,15 @@ const A = {
     makeStk();
     render();
   },
+  setSound(i) {
+    PST.sound = i;
+    savePST();
+    previewAlarmSound(i);
+    render();
+  },
+  sndPrev(i) {
+    previewAlarmSound(i);
+  },
   rtNew() {
     let nn = PST.routines.length + 1,
       name = "Preset " + nn,
@@ -852,6 +861,11 @@ document.addEventListener("change", (e) => {
   } else if (c == "gfpr") {
     V.gf.pr = t.value;
     render();
+  } else if (c == "sndvol") {
+    PST.soundVol = +t.value;
+    savePST();
+    const l = document.getElementById("sndvol-lab");
+    if (l) l.textContent = t.value + "%";
   } else if (c == "rtname") {
     const a = activeRoutine();
     if (a) {

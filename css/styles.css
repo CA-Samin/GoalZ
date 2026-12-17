@@ -1211,3 +1211,116 @@ label {
     transform: scale(1.12) rotate(6deg);
   }
 }
+/* Alarm sound picker (Settings) */
+.sndgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+.sndrow {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  padding: 6px;
+}
+.sndrow.sel {
+  border-color: var(--g);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--g) 35%, transparent);
+}
+.sndmain {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--tx);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 8px;
+  text-align: left;
+}
+/* Clock tab visual effects */
+@keyframes ckIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.ckbig {
+  animation: ckIn 0.55s ease backwards;
+  animation-delay: calc(var(--d, 0) * 80ms);
+}
+.ckbig:hover {
+  box-shadow:
+    0 10px 28px color-mix(in srgb, var(--y) 25%, transparent),
+    0 6px 18px #0009;
+}
+.ckbig:hover .ckbigic {
+  animation: ckp 0.9s ease-in-out infinite;
+}
+@keyframes ckLivePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--g) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 22px 4px color-mix(in srgb, var(--g) 30%, transparent);
+  }
+}
+.ck-live {
+  border-color: var(--g);
+  animation: ckLivePulse 1.8s ease-in-out infinite;
+}
+@keyframes ckShimmer {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.pg.ck-shimmer i {
+  background: linear-gradient(90deg, var(--y), var(--g), var(--y));
+  background-size: 200% 100%;
+  animation: ckShimmer 1.2s linear infinite;
+}
+.ck-count b {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--c) 65%, transparent);
+}
+@keyframes ckRingShake {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) scale(1);
+  }
+  50% {
+    transform: rotate(1.2deg) scale(1.02);
+  }
+}
+.ck-ringmo {
+  animation:
+    ckRingShake 0.45s ease-in-out infinite,
+    ckLivePulse 1.2s ease-in-out infinite;
+}
+.ck-ringic {
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--r) 70%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ckbig,
+  .ckbig:hover .ckbigic,
+  .ck-live,
+  .pg.ck-shimmer i,
+  .ck-ringmo,
+  .ck-ringic {
+    animation: none;
+  }
+}

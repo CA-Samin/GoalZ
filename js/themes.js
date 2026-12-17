@@ -317,7 +317,13 @@ const THEMES = {
     },
   },
 };
-let PST = { theme: "original", routines: [], activeRoutine: "" };
+let PST = {
+  theme: "original",
+  routines: [],
+  activeRoutine: "",
+  sound: "digital",
+  soundVol: 80,
+};
 try {
   Object.assign(
     PST,
@@ -325,6 +331,9 @@ try {
   );
 } catch (e) {}
 if (!THEMES[PST.theme]) PST.theme = "original";
+if (!ALARM_SOUNDS[PST.sound]) PST.sound = "digital";
+PST.soundVol =
+  PST.soundVol == null ? 80 : Math.min(100, Math.max(0, +PST.soundVol || 0));
 delete PST.accent;
 if (!Array.isArray(PST.routines)) PST.routines = [];
 if (!PST.routines.some((r) => r.id == PST.activeRoutine))
