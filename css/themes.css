@@ -1,6 +1,33 @@
-.thname{font-family:var(--font-head)}
-html[data-theme="spiderman"] .btn,html[data-theme="spiderman"] .card,html[data-theme="spiderman"] .gr,html[data-theme="spiderman"] .dashcard,html[data-theme="spiderman"] .ckbig{border-width:2px;border-color:#0b0b12;box-shadow:4px 4px 0 #0b0b12}
-html[data-theme="spiderman"] .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0b0b12}
-html[data-theme="spiderman"] #stk{filter:none;opacity:.16}
-html[data-theme="baahubali"] .card,html[data-theme="baahubali"] .gr,html[data-theme="baahubali"] .dashcard,html[data-theme="baahubali"] .ckbig{border-style:double;border-width:3px}
-html[data-theme="ironman"] .card,html[data-theme="ironman"] .dashcard{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--y) 22%,transparent),0 0 18px color-mix(in srgb,var(--y) 10%,transparent)}
+.thname {
+  font-family: var(--font-head);
+}
+html[data-theme="spiderman"] .btn,
+html[data-theme="spiderman"] .card,
+html[data-theme="spiderman"] .gr,
+html[data-theme="spiderman"] .dashcard,
+html[data-theme="spiderman"] .ckbig {
+  border-width: 2px;
+  border-color: #0b0b12;
+  box-shadow: 4px 4px 0 #0b0b12;
+}
+html[data-theme="spiderman"] .btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #0b0b12;
+}
+html[data-theme="spiderman"] #stk {
+  filter: none;
+  opacity: 0.16;
+}
+html[data-theme="baahubali"] .card,
+html[data-theme="baahubali"] .gr,
+html[data-theme="baahubali"] .dashcard,
+html[data-theme="baahubali"] .ckbig {
+  border-style: double;
+  border-width: 3px;
+}
+html[data-theme="ironman"] .card,
+html[data-theme="ironman"] .dashcard {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--y) 22%, transparent),
+    0 0 18px color-mix(in srgb, var(--y) 10%, transparent);
+}
