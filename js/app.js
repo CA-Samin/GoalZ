@@ -36,7 +36,10 @@ function render() {
     .querySelectorAll(".nv")
     .forEach((b) => b.classList.toggle("on", b.dataset.i == V.tab));
   $("#md").innerHTML = M ? modal() : PI ? prev() : "";
-  if (V.tab == "nb" && V.note) resolveNoteImgs();
+  if (V.tab == "nb" && V.note) {
+    resolveNoteImgs();
+    initNbBoxes();
+  }
 }
 const A = {
   tog(i) {
@@ -637,11 +640,13 @@ const A = {
     put(f.n, b);
   },
   nn() {
+    const sec = nbCurSection();
     const n = {
       id: uid(),
       t: "",
-      cat: "other",
-      catx: "",
+      cat: sec == "Goal related" ? "goal" : "other",
+      catx:
+        sec != "__all" && sec != "Goal related" && sec != "Other" ? sec : "",
       goal: "",
       body: "",
       files: [],
@@ -653,6 +658,46 @@ const A = {
     V.note = n.id;
     save();
     render();
+  },
+  nbSection(i) {
+    nbSetCurSection(i);
+    render();
+  },
+  nbNewSec() {
+    const f = document.getElementById("nb-secform");
+    if (f) f.style.display = f.style.display == "none" ? "block" : "none";
+    const inp = document.getElementById("nb-secname");
+    if (inp) inp.focus();
+  },
+  nbAddSection() {
+    const inp = document.getElementById("nb-secname"),
+      name = ((inp && inp.value) || "").trim().slice(0, 40);
+    if (!name) return toast("Type a section name first");
+    const list = nbExtraSections();
+    if (!list.includes(name) && name != "Goal related") {
+      list.push(name);
+      nbSaveSections(list);
+    }
+    nbSetCurSection(name);
+    render();
+    toast("Section added");
+  },
+  nbDup(i) {
+    const n = S.notes.find((x) => x.id == i);
+    if (!n) return;
+    const c = JSON.parse(JSON.stringify(n));
+    c.id = uid();
+    c.t = (n.t || "Untitled") + " copy";
+    c.at = Date.now();
+    c.ua = Date.now();
+    S.notes.push(c);
+    V.note = c.id;
+    save();
+    render();
+    toast("Page duplicated");
+  },
+  nIns(i) {
+    nbIns(i);
   },
   opn(i) {
     V.note = i;
@@ -775,7 +820,19 @@ document.addEventListener("input", (e) => {
     if (l) l.textContent = t.value + "%";
     return;
   }
-  if (t.id == "nbody" && cur()) {
+  if (t.id == "nb-search") {
+    V.nq = t.value;
+    render();
+    const el = document.getElementById("nb-search");
+    if (el) {
+      el.focus();
+      try {
+        el.setSelectionRange(el.value.length, el.value.length);
+      } catch (e) {}
+    }
+    return;
+  }
+  if ((t.id == "nbody" || (t.closest && t.closest("#nbody"))) && cur()) {
     nbSave();
     return;
   }
@@ -818,6 +875,14 @@ document.addEventListener("input", (e) => {
             .filter(Boolean)
         : t.value;
   if (m && M) M[m] = v(m);
+  if (n == "catsec" && cur()) {
+    nbSetSection(cur(), t.value);
+    cur().ua = Date.now();
+    nbSetCurSection(t.value);
+    save();
+    render();
+    return;
+  }
   if (n && cur()) {
     cur()[n] = v(n);
     cur().ua = Date.now();
@@ -868,6 +933,9 @@ document.addEventListener("change", (e) => {
     render();
   } else if (c == "gfpr") {
     V.gf.pr = t.value;
+    render();
+  } else if (c == "nbsort") {
+    V.nsort = t.value;
     render();
   } else if (c == "emimode") {
     render();
